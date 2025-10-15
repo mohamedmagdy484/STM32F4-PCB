@@ -1,0 +1,850 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://D:\Altium\Altium\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">10/15/2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2:36:52 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc" class="file"><acronym title="D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc">D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">170</td></tr>
+</table>
+</td>
+</table><a name="ID5YXF0W3OSXYQFWC1PMKEMM0ZEDQDQSQQ4JREJBPE51I2WIXTUK1"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMPGFUHQN0JKJHNBYMT4HIMFHLH0VNR1DXQUUO4LLPXMHTGXO2A5G">Clearance Constraint (Gap=0.2mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJYHLBKZSQ1Y4CIJBSLUGPDZZQCLKSOYZZPFIGLIZPNA0YAJ0EJVN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKO2IWYJUWZGVPYGXFSQVMEWSNNE1RICYMDTBNMHL0YWOJALTB0BH">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFD0TGWWPG1X4OVQMORADMXYZMFUBFITEXXSM2BECCZELPKPTEVXM">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCX0DKEO0PAE4KVARGERLZLALWO0TQJPP5ZTS1MEIONIWUTJGPIQJ">Width Constraint (Min=0.2mm) (Max=1mm) (Preferred=0.3mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDP2UYXAT2JZE1DAZAPBXS3YHIVM33CMTN0WZT1GC222KAMW2ARWFB">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNL3FHSS2CK34DR3C0S414ITRKN1IF5OHLVWJKUEOQLEAZID2OWGO">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5RFVA3FZ2ESFNFVGAJ4Z0JRSGDDRIXY2ITKZKOGMKA41MC5BVQTN">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWYZB0RKL0ZD1PLHHJ4EOKCDJBI4MCQFQ1OTGVJJ5EUP2VR53WMZL">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYZK0RGBKLEC2MQQXQEEHDUDXDMB3BN2EKYMRORJYDFI30II4QKSB">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">124</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA1N4DFGFDDMLN3OBJRVAFLCHFOXBZS5VODEDJRHNA1VDOSOOGXBG">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">44</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0VPM34E20IWTHWY525ZKO0EHYFWMETXKPJU4U5FVFOWV4C4YECFM">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZYPHT0Q3D55MN3GP3MNEXGWARBN00EGGMFJKMPGZ5AUFNLDSPVMI">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUMUUC50Z0RSQH42OMSKG1LDS0O2GUHJT0ZGM1ZNYY0TEWFYZ20OG">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">170</td>
+</tr>
+</table><br><a name="IDYZK0RGBKLEC2MQQXQEEHDUDXDMB3BN2EKYMRORJYDFI30II4QKSB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2023.548mil|Location2.X=2034.798mil|Location1.Y=1124.06mil|Location2.Y=1135.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2023.548mil|Location2.X=2034.798mil|Location1.Y=1124.06mil|Location2.Y=1135.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C10-1(51.816mm,28.194mm) on L1 SIGNAL And Pad C10-2(51.816mm,29.194mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1349.69mil|Location2.X=1360.94mil|Location1.Y=838.548mil|Location2.Y=849.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1349.69mil|Location2.X=1360.94mil|Location1.Y=838.548mil|Location2.Y=849.798mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C1-1(34.925mm,21.717mm) on L1 SIGNAL And Pad C1-2(33.925mm,21.717mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1788.902mil|Location2.X=1800.152mil|Location1.Y=874.473mil|Location2.Y=885.723mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1788.902mil|Location2.X=1800.152mil|Location1.Y=874.473mil|Location2.Y=885.723mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.066mm &lt; 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Pad U1-20(45.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1808.588mil|Location2.X=1819.838mil|Location1.Y=874.473mil|Location2.Y=885.723mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1808.588mil|Location2.X=1819.838mil|Location1.Y=874.473mil|Location2.Y=885.723mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.066mm &lt; 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Pad U1-21(46.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1824.008mil|Location2.X=1837.284mil|Location1.Y=874.512mil|Location2.Y=885.762mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1824.008mil|Location2.X=1837.284mil|Location1.Y=874.512mil|Location2.Y=885.762mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.107mm &lt; 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Pad U1-22(46.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.107mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1694.375mil|Location2.X=1705.625mil|Location1.Y=1375.202mil|Location2.Y=1386.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1694.375mil|Location2.X=1705.625mil|Location1.Y=1375.202mil|Location2.Y=1386.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C14-1(42.68mm,34.798mm) on L1 SIGNAL And Pad C14-2(43.68mm,34.798mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1379.69mil|Location2.X=1390.94mil|Location1.Y=1423.509mil|Location2.Y=1434.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1379.69mil|Location2.X=1390.94mil|Location1.Y=1423.509mil|Location2.Y=1434.759mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C15-1(34.687mm,36.025mm) on L1 SIGNAL And Pad C15-2(35.687mm,36.025mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1545.202mil|Location2.X=1556.452mil|Location1.Y=1264.69mil|Location2.Y=1275.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1545.202mil|Location2.X=1556.452mil|Location1.Y=1264.69mil|Location2.Y=1275.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C16-1(39.116mm,32.766mm) on L1 SIGNAL And Pad C16-2(39.116mm,31.766mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1523.548mil|Location2.X=1534.798mil|Location1.Y=1382.682mil|Location2.Y=1393.932mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1523.548mil|Location2.X=1534.798mil|Location1.Y=1382.682mil|Location2.Y=1393.932mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C17-1(39.116mm,34.763mm) on L1 SIGNAL And Pad C17-2(39.116mm,35.763mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1275.202mil|Location2.X=1286.452mil|Location1.Y=1344.06mil|Location2.Y=1355.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1275.202mil|Location2.X=1286.452mil|Location1.Y=1344.06mil|Location2.Y=1355.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C18-1(32.258mm,34.782mm) on L1 SIGNAL And Pad C18-2(32.258mm,33.782mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1285.694mil|Location2.X=1296.944mil|Location1.Y=1315.517mil|Location2.Y=1326.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1285.694mil|Location2.X=1296.944mil|Location1.Y=1315.517mil|Location2.Y=1326.767mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.18mm &lt; 0.254mm) Between Pad C18-2(32.258mm,33.782mm) on L1 SIGNAL And Pad U3-19(33.416mm,33.55mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.18mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1285.137mil|Location2.X=1296.387mil|Location1.Y=1309.094mil|Location2.Y=1321.435mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1285.137mil|Location2.X=1296.387mil|Location1.Y=1309.094mil|Location2.Y=1321.435mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.248mm &lt; 0.254mm) Between Pad C18-2(32.258mm,33.782mm) on L1 SIGNAL And Pad U3-20(33.416mm,33.05mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1454.69mil|Location2.X=1465.94mil|Location1.Y=860.202mil|Location2.Y=871.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1454.69mil|Location2.X=1465.94mil|Location1.Y=860.202mil|Location2.Y=871.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C2-1(36.592mm,21.717mm) on L1 SIGNAL And Pad C2-2(37.592mm,21.717mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1528.548mil|Location2.X=1539.798mil|Location1.Y=1074.69mil|Location2.Y=1085.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1528.548mil|Location2.X=1539.798mil|Location1.Y=1074.69mil|Location2.Y=1085.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C4-1(39.243mm,26.94mm) on L1 SIGNAL And Pad C4-2(39.243mm,27.94mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.548mil|Location2.X=2319.798mil|Location1.Y=780.005mil|Location2.Y=791.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.548mil|Location2.X=2319.798mil|Location1.Y=780.005mil|Location2.Y=791.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C5-1(59.055mm,19.455mm) on L1 SIGNAL And Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2341.875mil|Location2.X=2353.125mil|Location1.Y=751.462mil|Location2.Y=762.712mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2341.875mil|Location2.X=2353.125mil|Location1.Y=751.462mil|Location2.Y=762.712mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.24mm &lt; 0.254mm) Between Pad C5-1(59.055mm,19.455mm) on L1 SIGNAL And Pad C9-1(60.198mm,19.447mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2341.875mil|Location2.X=2353.125mil|Location1.Y=808.233mil|Location2.Y=819.483mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2341.875mil|Location2.X=2353.125mil|Location1.Y=808.233mil|Location2.Y=819.483mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.24mm &lt; 0.254mm) Between Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL And Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2316.147mil|Location2.X=2327.397mil|Location1.Y=818.863mil|Location2.Y=830.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2316.147mil|Location2.X=2327.397mil|Location1.Y=818.863mil|Location2.Y=830.113mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.171mm &lt; 0.254mm) Between Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL And Pad FB1-1(59.198mm,21.479mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.171mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1624.69mil|Location2.X=1635.94mil|Location1.Y=1223.548mil|Location2.Y=1234.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1624.69mil|Location2.X=1635.94mil|Location1.Y=1223.548mil|Location2.Y=1234.798mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C6-1(41.91mm,31.496mm) on L1 SIGNAL And Pad C6-2(40.91mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1515.202mil|Location2.X=1526.452mil|Location1.Y=954.06mil|Location2.Y=965.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1515.202mil|Location2.X=1526.452mil|Location1.Y=954.06mil|Location2.Y=965.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C7-1(38.354mm,24.876mm) on L1 SIGNAL And Pad C7-2(38.354mm,23.876mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.391mil|Location2.X=1500.61mil|Location1.Y=917.859mil|Location2.Y=929.109mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.391mil|Location2.X=1500.61mil|Location1.Y=917.859mil|Location2.Y=929.109mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.116mm &lt; 0.254mm) Between Pad C7-2(38.354mm,23.876mm) on L1 SIGNAL And Pad R1-2(37.592mm,22.987mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.116mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1874.69mil|Location2.X=1885.94mil|Location1.Y=855.202mil|Location2.Y=866.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1874.69mil|Location2.X=1885.94mil|Location1.Y=855.202mil|Location2.Y=866.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C8-1(47.26mm,21.59mm) on L1 SIGNAL And Pad C8-2(48.26mm,21.59mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2353.548mil|Location2.X=2364.798mil|Location1.Y=779.69mil|Location2.Y=790.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2353.548mil|Location2.X=2364.798mil|Location1.Y=779.69mil|Location2.Y=790.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad C9-1(60.198mm,19.447mm) on L1 SIGNAL And Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2355.517mil|Location2.X=2366.767mil|Location1.Y=818.706mil|Location2.Y=829.956mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2355.517mil|Location2.X=2366.767mil|Location1.Y=818.706mil|Location2.Y=829.956mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.179mm &lt; 0.254mm) Between Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL And Pad FB1-2(60.198mm,21.479mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.179mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1984.69mil|Location2.X=1995.94mil|Location1.Y=905.202mil|Location2.Y=916.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1984.69mil|Location2.X=1995.94mil|Location1.Y=905.202mil|Location2.Y=916.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad D1-A(50.054mm,22.86mm) on L1 SIGNAL And Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2424.69mil|Location2.X=2435.94mil|Location1.Y=485.202mil|Location2.Y=496.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2424.69mil|Location2.X=2435.94mil|Location1.Y=485.202mil|Location2.Y=496.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad D2-A(61.23mm,12.192mm) on L1 SIGNAL And Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2344.69mil|Location2.X=2355.94mil|Location1.Y=850.832mil|Location2.Y=862.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2344.69mil|Location2.X=2355.94mil|Location1.Y=850.832mil|Location2.Y=862.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad FB1-1(59.198mm,21.479mm) on L1 SIGNAL And Pad FB1-2(60.198mm,21.479mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=920.399mil|Location2.Y=931.649mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=920.399mil|Location2.Y=931.649mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.2mm &lt; 0.254mm) Between Pad J2-1(63.246mm,23.196mm) on L1 SIGNAL And Pad J2-2(63.246mm,23.846mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=893.824mil|Location2.Y=905.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=893.824mil|Location2.Y=905.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad J2-1(63.246mm,23.196mm) on L1 SIGNAL And Pad J2-6(63.331mm,22.008mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=945.989mil|Location2.Y=957.239mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=945.989mil|Location2.Y=957.239mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.2mm &lt; 0.254mm) Between Pad J2-2(63.246mm,23.846mm) on L1 SIGNAL And Pad J2-3(63.246mm,24.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=971.58mil|Location2.Y=982.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=971.58mil|Location2.Y=982.83mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.2mm &lt; 0.254mm) Between Pad J2-3(63.246mm,24.496mm) on L1 SIGNAL And Pad J2-4(63.246mm,25.146mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=997.17mil|Location2.Y=1008.42mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.54mil|Location2.X=2522.79mil|Location1.Y=997.17mil|Location2.Y=1008.42mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.2mm &lt; 0.254mm) Between Pad J2-4(63.246mm,25.146mm) on L1 SIGNAL And Pad J2-5(63.246mm,25.796mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2457.21mil|Location2.X=2468.46mil|Location1.Y=1023.745mil|Location2.Y=1034.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2457.21mil|Location2.X=2468.46mil|Location1.Y=1023.745mil|Location2.Y=1034.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad J2-5(63.246mm,25.796mm) on L1 SIGNAL And Pad J2-7(63.331mm,26.983mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2244.375mil|Location2.X=2255.625mil|Location1.Y=1269.375mil|Location2.Y=1280.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2244.375mil|Location2.X=2255.625mil|Location1.Y=1269.375mil|Location2.Y=1280.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-1(57.15mm,33.02mm) on L1 SIGNAL And Pad J3-2(57.15mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2219.375mil|Location2.X=2230.625mil|Location1.Y=1294.375mil|Location2.Y=1305.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2219.375mil|Location2.X=2230.625mil|Location1.Y=1294.375mil|Location2.Y=1305.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-1(57.15mm,33.02mm) on L1 SIGNAL And Pad J3-3(55.88mm,33.02mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2267.579mil|Location2.X=2278.829mil|Location1.Y=1282.773mil|Location2.Y=1295.741mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2267.579mil|Location2.X=2278.829mil|Location1.Y=1282.773mil|Location2.Y=1295.741mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.252mm &lt; 0.254mm) Between Pad J3-1(57.15mm,33.02mm) on L1 SIGNAL And Pad J3-MH(58.42mm,32.385mm) on Multi-Layer [Top Solder] Mask Sliver [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2219.375mil|Location2.X=2230.625mil|Location1.Y=1244.375mil|Location2.Y=1255.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2219.375mil|Location2.X=2230.625mil|Location1.Y=1244.375mil|Location2.Y=1255.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-2(57.15mm,31.75mm) on L1 SIGNAL And Pad J3-4(55.88mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2267.579mil|Location2.X=2278.829mil|Location1.Y=1254.304mil|Location2.Y=1267.227mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2267.579mil|Location2.X=2278.829mil|Location1.Y=1254.304mil|Location2.Y=1267.227mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.252mm &lt; 0.254mm) Between Pad J3-2(57.15mm,31.75mm) on L1 SIGNAL And Pad J3-MH(58.42mm,32.385mm) on Multi-Layer [Top Solder] Mask Sliver [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2194.375mil|Location2.X=2205.625mil|Location1.Y=1269.375mil|Location2.Y=1280.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2194.375mil|Location2.X=2205.625mil|Location1.Y=1269.375mil|Location2.Y=1280.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-3(55.88mm,33.02mm) on L1 SIGNAL And Pad J3-4(55.88mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2169.375mil|Location2.X=2180.625mil|Location1.Y=1294.375mil|Location2.Y=1305.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2169.375mil|Location2.X=2180.625mil|Location1.Y=1294.375mil|Location2.Y=1305.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-3(55.88mm,33.02mm) on L1 SIGNAL And Pad J3-5(54.61mm,33.02mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2169.375mil|Location2.X=2180.625mil|Location1.Y=1244.375mil|Location2.Y=1255.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2169.375mil|Location2.X=2180.625mil|Location1.Y=1244.375mil|Location2.Y=1255.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-4(55.88mm,31.75mm) on L1 SIGNAL And Pad J3-6(54.61mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2144.375mil|Location2.X=2155.625mil|Location1.Y=1269.375mil|Location2.Y=1280.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2144.375mil|Location2.X=2155.625mil|Location1.Y=1269.375mil|Location2.Y=1280.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.204mm &lt; 0.254mm) Between Pad J3-5(54.61mm,33.02mm) on L1 SIGNAL And Pad J3-6(54.61mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2121.298mil|Location2.X=2132.548mil|Location1.Y=1301.298mil|Location2.Y=1314.944mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2121.298mil|Location2.X=2132.548mil|Location1.Y=1301.298mil|Location2.Y=1314.944mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.158mm &lt; 0.254mm) Between Pad J3-5(54.61mm,33.02mm) on L1 SIGNAL And Pad J3-MH(53.34mm,33.401mm) on Multi-Layer [Top Solder] Mask Sliver [0.158mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2121.298mil|Location2.X=2132.548mil|Location1.Y=1235.085mil|Location2.Y=1248.702mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2121.298mil|Location2.X=2132.548mil|Location1.Y=1235.085mil|Location2.Y=1248.702mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.158mm &lt; 0.254mm) Between Pad J3-6(54.61mm,31.75mm) on L1 SIGNAL And Pad J3-MH(53.34mm,31.369mm) on Multi-Layer [Top Solder] Mask Sliver [0.158mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1454.69mil|Location2.X=1465.94mil|Location1.Y=910.202mil|Location2.Y=921.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1454.69mil|Location2.X=1465.94mil|Location1.Y=910.202mil|Location2.Y=921.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R1-1(36.592mm,22.987mm) on L1 SIGNAL And Pad R1-2(37.592mm,22.987mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2063.548mil|Location2.X=2074.798mil|Location1.Y=904.375mil|Location2.Y=915.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2063.548mil|Location2.X=2074.798mil|Location1.Y=904.375mil|Location2.Y=915.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R2-1(52.832mm,22.614mm) on L1 SIGNAL And Pad R2-2(52.832mm,23.614mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2413.548mil|Location2.X=2424.798mil|Location1.Y=704.06mil|Location2.Y=715.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2413.548mil|Location2.X=2424.798mil|Location1.Y=704.06mil|Location2.Y=715.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R3-1(61.722mm,17.526mm) on L1 SIGNAL And Pad R3-2(61.722mm,18.526mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1724.69mil|Location2.X=1735.94mil|Location1.Y=1255.202mil|Location2.Y=1266.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1724.69mil|Location2.X=1735.94mil|Location1.Y=1255.202mil|Location2.Y=1266.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R4-1(43.45mm,31.75mm) on L1 SIGNAL And Pad R4-2(44.45mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1762.19mil|Location2.X=1773.44mil|Location1.Y=1245.202mil|Location2.Y=1256.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1762.19mil|Location2.X=1773.44mil|Location1.Y=1245.202mil|Location2.Y=1256.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.102mm &lt; 0.254mm) Between Pad R4-2(44.45mm,31.75mm) on L1 SIGNAL And Pad R6-2(45.355mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.102mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1889.69mil|Location2.X=1900.94mil|Location1.Y=1223.548mil|Location2.Y=1234.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1889.69mil|Location2.X=1900.94mil|Location1.Y=1223.548mil|Location2.Y=1234.798mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R5-1(48.641mm,31.496mm) on L1 SIGNAL And Pad R5-2(47.641mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1799.69mil|Location2.X=1810.94mil|Location1.Y=1223.548mil|Location2.Y=1234.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1799.69mil|Location2.X=1810.94mil|Location1.Y=1223.548mil|Location2.Y=1234.798mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R6-1(46.355mm,31.496mm) on L1 SIGNAL And Pad R6-2(45.355mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1804.69mil|Location2.X=1815.94mil|Location1.Y=1345.202mil|Location2.Y=1356.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1804.69mil|Location2.X=1815.94mil|Location1.Y=1345.202mil|Location2.Y=1356.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad R7-1(45.482mm,34.036mm) on L1 SIGNAL And Pad R7-2(46.482mm,34.036mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1127.8mil|Location2.Y=1139.05mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1127.8mil|Location2.Y=1139.05mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-1(41.431mm,29.039mm) on L1 SIGNAL And Pad U1-2(41.431mm,28.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1643.725mil|Location2.X=1654.975mil|Location1.Y=1145.024mil|Location2.Y=1156.274mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1643.725mil|Location2.X=1654.975mil|Location1.Y=1145.024mil|Location2.Y=1156.274mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.077mm &lt; 0.254mm) Between Pad U1-1(41.431mm,29.039mm) on L1 SIGNAL And Pad U1-48(42.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=950.635mil|Location2.Y=961.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=950.635mil|Location2.Y=961.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-10(41.431mm,24.539mm) on L1 SIGNAL And Pad U1-11(41.431mm,24.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=970.32mil|Location2.Y=981.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=970.32mil|Location2.Y=981.57mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-10(41.431mm,24.539mm) on L1 SIGNAL And Pad U1-9(41.431mm,25.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=930.95mil|Location2.Y=942.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=930.95mil|Location2.Y=942.2mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-11(41.431mm,24.039mm) on L1 SIGNAL And Pad U1-12(41.431mm,23.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1643.725mil|Location2.X=1654.975mil|Location1.Y=913.725mil|Location2.Y=924.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1643.725mil|Location2.X=1654.975mil|Location1.Y=913.725mil|Location2.Y=924.975mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.077mm &lt; 0.254mm) Between Pad U1-12(41.431mm,23.539mm) on L1 SIGNAL And Pad U1-13(42.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1660.95mil|Location2.X=1672.2mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1660.95mil|Location2.X=1672.2mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-13(42.081mm,22.889mm) on L1 SIGNAL And Pad U1-14(42.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.635mil|Location2.X=1691.885mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.635mil|Location2.X=1691.885mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-14(42.581mm,22.889mm) on L1 SIGNAL And Pad U1-15(43.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1700.32mil|Location2.X=1711.57mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1700.32mil|Location2.X=1711.57mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-15(43.081mm,22.889mm) on L1 SIGNAL And Pad U1-16(43.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1720.005mil|Location2.X=1731.255mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1720.005mil|Location2.X=1731.255mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-16(43.581mm,22.889mm) on L1 SIGNAL And Pad U1-17(44.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1739.69mil|Location2.X=1750.94mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1739.69mil|Location2.X=1750.94mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-17(44.081mm,22.889mm) on L1 SIGNAL And Pad U1-18(44.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1759.375mil|Location2.X=1770.625mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1759.375mil|Location2.X=1770.625mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-18(44.581mm,22.889mm) on L1 SIGNAL And Pad U1-19(45.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1779.06mil|Location2.X=1790.31mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1779.06mil|Location2.X=1790.31mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-19(45.081mm,22.889mm) on L1 SIGNAL And Pad U1-20(45.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1108.115mil|Location2.Y=1119.365mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1108.115mil|Location2.Y=1119.365mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-2(41.431mm,28.539mm) on L1 SIGNAL And Pad U1-3(41.431mm,28.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1798.745mil|Location2.X=1809.995mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1798.745mil|Location2.X=1809.995mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-20(45.581mm,22.889mm) on L1 SIGNAL And Pad U1-21(46.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1818.43mil|Location2.X=1829.68mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1818.43mil|Location2.X=1829.68mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-21(46.081mm,22.889mm) on L1 SIGNAL And Pad U1-22(46.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1838.115mil|Location2.X=1849.365mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1838.115mil|Location2.X=1849.365mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-22(46.581mm,22.889mm) on L1 SIGNAL And Pad U1-23(47.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.8mil|Location2.X=1869.05mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.8mil|Location2.X=1869.05mil|Location1.Y=884.69mil|Location2.Y=895.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-23(47.081mm,22.889mm) on L1 SIGNAL And Pad U1-24(47.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1875.024mil|Location2.X=1886.274mil|Location1.Y=913.725mil|Location2.Y=924.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1875.024mil|Location2.X=1886.274mil|Location1.Y=913.725mil|Location2.Y=924.975mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.077mm &lt; 0.254mm) Between Pad U1-24(47.581mm,22.889mm) on L1 SIGNAL And Pad U1-25(48.231mm,23.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=930.95mil|Location2.Y=942.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=930.95mil|Location2.Y=942.2mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-25(48.231mm,23.539mm) on L1 SIGNAL And Pad U1-26(48.231mm,24.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=950.635mil|Location2.Y=961.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=950.635mil|Location2.Y=961.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-26(48.231mm,24.039mm) on L1 SIGNAL And Pad U1-27(48.231mm,24.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=970.32mil|Location2.Y=981.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=970.32mil|Location2.Y=981.57mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-27(48.231mm,24.539mm) on L1 SIGNAL And Pad U1-28(48.231mm,25.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=990.005mil|Location2.Y=1001.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=990.005mil|Location2.Y=1001.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-28(48.231mm,25.039mm) on L1 SIGNAL And Pad U1-29(48.231mm,25.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1009.69mil|Location2.Y=1020.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1009.69mil|Location2.Y=1020.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-29(48.231mm,25.539mm) on L1 SIGNAL And Pad U1-30(48.231mm,26.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1088.43mil|Location2.Y=1099.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1088.43mil|Location2.Y=1099.68mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-3(41.431mm,28.039mm) on L1 SIGNAL And Pad U1-4(41.431mm,27.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1029.375mil|Location2.Y=1040.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1029.375mil|Location2.Y=1040.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-30(48.231mm,26.039mm) on L1 SIGNAL And Pad U1-31(48.231mm,26.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1049.06mil|Location2.Y=1060.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1049.06mil|Location2.Y=1060.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-31(48.231mm,26.539mm) on L1 SIGNAL And Pad U1-32(48.231mm,27.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1068.745mil|Location2.Y=1079.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1068.745mil|Location2.Y=1079.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-32(48.231mm,27.039mm) on L1 SIGNAL And Pad U1-33(48.231mm,27.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1088.43mil|Location2.Y=1099.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1088.43mil|Location2.Y=1099.68mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-33(48.231mm,27.539mm) on L1 SIGNAL And Pad U1-34(48.231mm,28.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1108.115mil|Location2.Y=1119.365mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1108.115mil|Location2.Y=1119.365mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-34(48.231mm,28.039mm) on L1 SIGNAL And Pad U1-35(48.231mm,28.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1127.8mil|Location2.Y=1139.05mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1904.06mil|Location2.X=1915.31mil|Location1.Y=1127.8mil|Location2.Y=1139.05mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-35(48.231mm,28.539mm) on L1 SIGNAL And Pad U1-36(48.231mm,29.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1875.024mil|Location2.X=1886.274mil|Location1.Y=1145.024mil|Location2.Y=1156.274mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1875.024mil|Location2.X=1886.274mil|Location1.Y=1145.024mil|Location2.Y=1156.274mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.077mm &lt; 0.254mm) Between Pad U1-36(48.231mm,29.039mm) on L1 SIGNAL And Pad U1-37(47.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.8mil|Location2.X=1869.05mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.8mil|Location2.X=1869.05mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-37(47.581mm,29.689mm) on L1 SIGNAL And Pad U1-38(47.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1838.115mil|Location2.X=1849.365mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1838.115mil|Location2.X=1849.365mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-38(47.081mm,29.689mm) on L1 SIGNAL And Pad U1-39(46.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1818.43mil|Location2.X=1829.68mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1818.43mil|Location2.X=1829.68mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-39(46.581mm,29.689mm) on L1 SIGNAL And Pad U1-40(46.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1068.745mil|Location2.Y=1079.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1068.745mil|Location2.Y=1079.995mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-4(41.431mm,27.539mm) on L1 SIGNAL And Pad U1-5(41.431mm,27.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1798.745mil|Location2.X=1809.995mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1798.745mil|Location2.X=1809.995mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-40(46.081mm,29.689mm) on L1 SIGNAL And Pad U1-41(45.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1779.06mil|Location2.X=1790.31mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1779.06mil|Location2.X=1790.31mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-41(45.581mm,29.689mm) on L1 SIGNAL And Pad U1-42(45.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1759.375mil|Location2.X=1770.625mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1759.375mil|Location2.X=1770.625mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-42(45.081mm,29.689mm) on L1 SIGNAL And Pad U1-43(44.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1739.69mil|Location2.X=1750.94mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1739.69mil|Location2.X=1750.94mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-43(44.581mm,29.689mm) on L1 SIGNAL And Pad U1-44(44.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1720.005mil|Location2.X=1731.255mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1720.005mil|Location2.X=1731.255mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-44(44.081mm,29.689mm) on L1 SIGNAL And Pad U1-45(43.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1700.32mil|Location2.X=1711.57mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1700.32mil|Location2.X=1711.57mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-45(43.581mm,29.689mm) on L1 SIGNAL And Pad U1-46(43.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.635mil|Location2.X=1691.885mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.635mil|Location2.X=1691.885mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-46(43.081mm,29.689mm) on L1 SIGNAL And Pad U1-47(42.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1660.95mil|Location2.X=1672.2mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1660.95mil|Location2.X=1672.2mil|Location1.Y=1152.407mil|Location2.Y=1163.657mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-47(42.581mm,29.689mm) on L1 SIGNAL And Pad U1-48(42.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1049.06mil|Location2.Y=1060.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1049.06mil|Location2.Y=1060.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-5(41.431mm,27.039mm) on L1 SIGNAL And Pad U1-6(41.431mm,26.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1029.375mil|Location2.Y=1040.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1029.375mil|Location2.Y=1040.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-6(41.431mm,26.539mm) on L1 SIGNAL And Pad U1-7(41.431mm,26.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1009.69mil|Location2.Y=1020.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=1009.69mil|Location2.Y=1020.94mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-7(41.431mm,26.039mm) on L1 SIGNAL And Pad U1-8(41.431mm,25.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=990.005mil|Location2.Y=1001.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1636.343mil|Location2.X=1647.593mil|Location1.Y=990.005mil|Location2.Y=1001.255mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U1-8(41.431mm,25.539mm) on L1 SIGNAL And Pad U1-9(41.431mm,25.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1349.399mil|Location2.X=1360.649mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1349.399mil|Location2.X=1360.649mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-1(34.141mm,30.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1264.981mil|Location2.Y=1276.231mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1264.981mil|Location2.Y=1276.231mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-10(37.366mm,32.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1284.666mil|Location2.Y=1295.916mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1284.666mil|Location2.Y=1295.916mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-11(37.366mm,33.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1323.178mil|Location2.Y=1334.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1323.178mil|Location2.Y=1334.428mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-12(37.366mm,33.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1426.044mil|Location2.X=1437.294mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1426.044mil|Location2.X=1437.294mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-13(36.641mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1428.139mil|Location2.X=1439.389mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1428.139mil|Location2.X=1439.389mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-14(36.141mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1408.454mil|Location2.X=1419.704mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1408.454mil|Location2.X=1419.704mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-15(35.641mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1388.769mil|Location2.X=1400.019mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1388.769mil|Location2.X=1400.019mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-16(35.141mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1369.084mil|Location2.X=1380.334mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1369.084mil|Location2.X=1380.334mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-17(34.641mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1349.399mil|Location2.X=1360.649mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1349.399mil|Location2.X=1360.649mil|Location1.Y=1324.099mil|Location2.Y=1335.349mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-18(34.141mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1304.351mil|Location2.Y=1315.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1304.351mil|Location2.Y=1315.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-19(33.416mm,33.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1347.304mil|Location2.X=1358.554mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1347.304mil|Location2.X=1358.554mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-2(34.641mm,30.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1306.446mil|Location2.Y=1317.696mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1306.446mil|Location2.Y=1317.696mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-20(33.416mm,33.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1286.761mil|Location2.Y=1298.011mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1286.761mil|Location2.Y=1298.011mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-21(33.416mm,32.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1267.076mil|Location2.Y=1278.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1267.076mil|Location2.Y=1278.326mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-22(33.416mm,32.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1247.391mil|Location2.Y=1258.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1247.391mil|Location2.Y=1258.641mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-23(33.416mm,31.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1208.879mil|Location2.Y=1220.129mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1331.619mil|Location2.X=1342.869mil|Location1.Y=1208.879mil|Location2.Y=1220.129mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-24(33.416mm,31.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1366.989mil|Location2.X=1378.239mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1366.989mil|Location2.X=1378.239mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-3(35.141mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1386.674mil|Location2.X=1397.924mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1386.674mil|Location2.X=1397.924mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-4(35.641mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1406.359mil|Location2.X=1417.609mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1406.359mil|Location2.X=1417.609mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-5(36.141mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1442.903mil|Location2.X=1454.153mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1442.903mil|Location2.X=1454.153mil|Location1.Y=1207.958mil|Location2.Y=1219.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-6(36.641mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1208.879mil|Location2.Y=1220.129mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1208.879mil|Location2.Y=1220.129mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-7(37.366mm,31.05mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1225.611mil|Location2.Y=1236.861mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1225.611mil|Location2.Y=1236.861mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-8(37.366mm,31.55mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1245.296mil|Location2.Y=1256.546mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1443.824mil|Location2.X=1455.074mil|Location1.Y=1245.296mil|Location2.Y=1256.546mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.047mm &lt; 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-9(37.366mm,32.05mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDA1N4DFGFDDMLN3OBJRVAFLCHFOXBZS5VODEDJRHNA1VDOSOOGXBG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1360.517mil|Location2.X=1371.767mil|Location1.Y=867.238mil|Location2.Y=878.488mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1360.517mil|Location2.X=1371.767mil|Location1.Y=867.238mil|Location2.Y=878.488mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.207mm &lt; 0.254mm) Between Pad C1-1(34.925mm,21.717mm) on L1 SIGNAL And Text "C1" (33.705mm,22.274mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.207mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1321.348mil|Location2.X=1332.598mil|Location1.Y=867.238mil|Location2.Y=878.488mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1321.348mil|Location2.X=1332.598mil|Location1.Y=867.238mil|Location2.Y=878.488mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.207mm &lt; 0.254mm) Between Pad C1-2(33.925mm,21.717mm) on L1 SIGNAL And Text "C1" (33.705mm,22.274mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.207mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1781.046mil|Location2.X=1792.296mil|Location1.Y=793.763mil|Location2.Y=805.013mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1781.046mil|Location2.X=1792.296mil|Location1.Y=793.763mil|Location2.Y=805.013mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.185mm &lt; 0.254mm) Between Pad C13-1(45.974mm,20.32mm) on L1 SIGNAL And Text "C13" (44.627mm,21.86mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.185mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1781.046mil|Location2.X=1792.296mil|Location1.Y=841.619mil|Location2.Y=852.869mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1781.046mil|Location2.X=1792.296mil|Location1.Y=841.619mil|Location2.Y=852.869mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.185mm &lt; 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Text "C13" (44.627mm,21.86mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.185mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1661.735mil|Location2.X=1672.985mil|Location1.Y=1353.548mil|Location2.Y=1364.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1661.735mil|Location2.X=1672.985mil|Location1.Y=1353.548mil|Location2.Y=1364.798mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.058mm &lt; 0.254mm) Between Pad C14-1(42.68mm,34.798mm) on L1 SIGNAL And Text "C14" (42.322mm,33.676mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.058mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1351.147mil|Location2.X=1362.397mil|Location1.Y=1431.293mil|Location2.Y=1442.543mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1351.147mil|Location2.X=1362.397mil|Location1.Y=1431.293mil|Location2.Y=1442.543mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.245mm &lt; 0.254mm) Between Pad C15-1(34.687mm,36.025mm) on L1 SIGNAL And Text "C15" (33.69mm,36.62mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.245mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1522.382mil|Location2.X=1530.049mil|Location1.Y=1292.602mil|Location2.Y=1300.269mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1522.382mil|Location2.X=1530.049mil|Location1.Y=1292.602mil|Location2.Y=1300.269mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C16-1(39.116mm,32.766mm) on L1 SIGNAL And Text "C16" (38.891mm,31.697mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1522.382mil|Location2.X=1530.049mil|Location1.Y=1247.881mil|Location2.Y=1255.548mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1522.382mil|Location2.X=1530.049mil|Location1.Y=1247.881mil|Location2.Y=1255.548mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C16-2(39.116mm,31.766mm) on L1 SIGNAL And Text "C16" (38.891mm,31.697mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1523.548mil|Location2.X=1534.798mil|Location1.Y=1417.809mil|Location2.Y=1429.059mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1523.548mil|Location2.X=1534.798mil|Location1.Y=1417.809mil|Location2.Y=1429.059mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.184mm &lt; 0.254mm) Between Pad C17-2(39.116mm,35.763mm) on L1 SIGNAL And Text "C17" (37.879mm,36.247mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.184mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2302.418mil|Location2.X=2313.668mil|Location1.Y=751.462mil|Location2.Y=762.712mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2302.418mil|Location2.X=2313.668mil|Location1.Y=751.462mil|Location2.Y=762.712mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.161mm &lt; 0.254mm) Between Pad C5-1(59.055mm,19.455mm) on L1 SIGNAL And Text "C5" (58.544mm,19.145mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2302.418mil|Location2.X=2313.668mil|Location1.Y=790.832mil|Location2.Y=802.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2302.418mil|Location2.X=2313.668mil|Location1.Y=790.832mil|Location2.Y=802.082mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.161mm &lt; 0.254mm) Between Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL And Text "C5" (58.544mm,19.145mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.359mil|Location2.X=1641.609mil|Location1.Y=1245.939mil|Location2.Y=1257.189mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.359mil|Location2.X=1641.609mil|Location1.Y=1245.939mil|Location2.Y=1257.189mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.115mm &lt; 0.254mm) Between Pad C6-1(41.91mm,31.496mm) on L1 SIGNAL And Text "C6" (40.44mm,31.799mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.115mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1596.252mil|Location2.X=1603.918mil|Location1.Y=1249.417mil|Location2.Y=1257.084mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1596.252mil|Location2.X=1603.918mil|Location1.Y=1249.417mil|Location2.Y=1257.084mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C6-2(40.91mm,31.496mm) on L1 SIGNAL And Text "C6" (40.44mm,31.799mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.326mil|Location2.X=1499.576mil|Location1.Y=987.783mil|Location2.Y=999.033mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.326mil|Location2.X=1499.576mil|Location1.Y=987.783mil|Location2.Y=999.033mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.223mm &lt; 0.254mm) Between Pad C7-1(38.354mm,24.876mm) on L1 SIGNAL And Text "C3" (36.809mm,25.311mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.223mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1519.951mil|Location2.X=1527.618mil|Location1.Y=983.135mil|Location2.Y=990.802mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1519.951mil|Location2.X=1527.618mil|Location1.Y=983.135mil|Location2.Y=990.802mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C7-1(38.354mm,24.876mm) on L1 SIGNAL And Text "C4" (38.589mm,25.069mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1853.851mil|Location2.X=1865.101mil|Location1.Y=826.499mil|Location2.Y=837.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1853.851mil|Location2.X=1865.101mil|Location1.Y=826.499mil|Location2.Y=837.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.208mm &lt; 0.254mm) Between Pad C8-1(47.26mm,21.59mm) on L1 SIGNAL And Text "C8" (47.231mm,20.37mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.208mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1885.517mil|Location2.X=1896.767mil|Location1.Y=826.499mil|Location2.Y=837.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1885.517mil|Location2.X=1896.767mil|Location1.Y=826.499mil|Location2.Y=837.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.208mm &lt; 0.254mm) Between Pad C8-2(48.26mm,21.59mm) on L1 SIGNAL And Text "C8" (47.231mm,20.37mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.208mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2381.333mil|Location2.X=2392.583mil|Location1.Y=751.147mil|Location2.Y=762.397mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2381.333mil|Location2.X=2392.583mil|Location1.Y=751.147mil|Location2.Y=762.397mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.161mm &lt; 0.254mm) Between Pad C9-1(60.198mm,19.447mm) on L1 SIGNAL And Text "C9" (60.709mm,20.762mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2381.333mil|Location2.X=2392.583mil|Location1.Y=790.517mil|Location2.Y=801.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2381.333mil|Location2.X=2392.583mil|Location1.Y=790.517mil|Location2.Y=801.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.161mm &lt; 0.254mm) Between Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL And Text "C9" (60.709mm,20.762mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1976.226mil|Location2.X=1989.779mil|Location1.Y=876.466mil|Location2.Y=887.716mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1976.226mil|Location2.X=1989.779mil|Location1.Y=876.466mil|Location2.Y=887.716mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.229mm &lt; 0.254mm) Between Pad D1-A(50.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,22.213mm)(51.654mm,22.213mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1976.226mil|Location2.X=1989.81mil|Location1.Y=912.284mil|Location2.Y=923.534mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1976.226mil|Location2.X=1989.81mil|Location1.Y=912.284mil|Location2.Y=923.534mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.229mm &lt; 0.254mm) Between Pad D1-A(50.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,23.507mm)(51.654mm,23.507mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.517mil|Location2.X=2006.767mil|Location1.Y=876.466mil|Location2.Y=887.716mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.517mil|Location2.X=2006.767mil|Location1.Y=876.466mil|Location2.Y=887.716mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,22.213mm)(51.654mm,22.213mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.517mil|Location2.X=2006.767mil|Location1.Y=912.284mil|Location2.Y=923.534mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.517mil|Location2.X=2006.767mil|Location1.Y=912.284mil|Location2.Y=923.534mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,23.507mm)(51.654mm,23.507mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2020.371mil|Location2.X=2031.621mil|Location1.Y=883.548mil|Location2.Y=894.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2020.371mil|Location2.X=2031.621mil|Location1.Y=883.548mil|Location2.Y=894.798mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.212mm &lt; 0.254mm) Between Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL And Track (51.654mm,22.213mm)(51.654mm,23.507mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.212mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2416.226mil|Location2.X=2429.779mil|Location1.Y=456.466mil|Location2.Y=467.716mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2416.226mil|Location2.X=2429.779mil|Location1.Y=456.466mil|Location2.Y=467.716mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.229mm &lt; 0.254mm) Between Pad D2-A(61.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,11.545mm)(62.83mm,11.545mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2416.226mil|Location2.X=2429.809mil|Location1.Y=492.284mil|Location2.Y=503.534mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2416.226mil|Location2.X=2429.809mil|Location1.Y=492.284mil|Location2.Y=503.534mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.229mm &lt; 0.254mm) Between Pad D2-A(61.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,12.839mm)(62.83mm,12.839mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2435.517mil|Location2.X=2446.767mil|Location1.Y=456.466mil|Location2.Y=467.716mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2435.517mil|Location2.X=2446.767mil|Location1.Y=456.466mil|Location2.Y=467.716mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,11.545mm)(62.83mm,11.545mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2435.517mil|Location2.X=2446.767mil|Location1.Y=492.284mil|Location2.Y=503.534mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2435.517mil|Location2.X=2446.767mil|Location1.Y=492.284mil|Location2.Y=503.534mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,12.839mm)(62.83mm,12.839mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2460.371mil|Location2.X=2471.621mil|Location1.Y=463.548mil|Location2.Y=474.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2460.371mil|Location2.X=2471.621mil|Location1.Y=463.548mil|Location2.Y=474.798mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.212mm &lt; 0.254mm) Between Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL And Track (62.83mm,11.545mm)(62.83mm,12.839mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.212mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2316.147mil|Location2.X=2327.397mil|Location1.Y=857.254mil|Location2.Y=868.504mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2316.147mil|Location2.X=2327.397mil|Location1.Y=857.254mil|Location2.Y=868.504mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.176mm &lt; 0.254mm) Between Pad FB1-1(59.198mm,21.479mm) on L1 SIGNAL And Text "FB1" (58.621mm,22.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.176mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2355.517mil|Location2.X=2366.767mil|Location1.Y=857.254mil|Location2.Y=868.504mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2355.517mil|Location2.X=2366.767mil|Location1.Y=857.254mil|Location2.Y=868.504mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.176mm &lt; 0.254mm) Between Pad FB1-2(60.198mm,21.479mm) on L1 SIGNAL And Text "FB1" (58.621mm,22.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.176mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1531.046mil|Location2.X=1542.296mil|Location1.Y=369.595mil|Location2.Y=380.845mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1531.046mil|Location2.X=1542.296mil|Location1.Y=369.595mil|Location2.Y=380.845mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.131mm &lt; 0.254mm) Between Pad J1-(39.225mm,11.046mm) on L1 SIGNAL And Text "J1" (38.031mm,9.465mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.131mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1432.124mil|Location2.X=1443.374mil|Location1.Y=915.221mil|Location2.Y=926.471mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1432.124mil|Location2.X=1443.374mil|Location1.Y=915.221mil|Location2.Y=926.471mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.105mm &lt; 0.254mm) Between Pad R1-1(36.592mm,22.987mm) on L1 SIGNAL And Text "R1" (36.519mm,23.442mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.105mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1465.517mil|Location2.X=1476.767mil|Location1.Y=915.221mil|Location2.Y=926.471mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1465.517mil|Location2.X=1476.767mil|Location1.Y=915.221mil|Location2.Y=926.471mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.105mm &lt; 0.254mm) Between Pad R1-2(37.592mm,22.987mm) on L1 SIGNAL And Text "R1" (36.519mm,23.442mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.105mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2092.755mil|Location2.X=2104.005mil|Location1.Y=893.548mil|Location2.Y=904.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2092.755mil|Location2.X=2104.005mil|Location1.Y=893.548mil|Location2.Y=904.798mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.233mm &lt; 0.254mm) Between Pad R2-1(52.832mm,22.614mm) on L1 SIGNAL And Text "R2" (53.416mm,23.352mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.233mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2092.746mil|Location2.X=2103.996mil|Location1.Y=914.308mil|Location2.Y=925.558mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2092.746mil|Location2.X=2103.996mil|Location1.Y=914.308mil|Location2.Y=925.558mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad R2-2(52.832mm,23.614mm) on L1 SIGNAL And Text "R2" (53.416mm,23.352mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.236mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1707.732mil|Location2.X=1718.982mil|Location1.Y=1261.405mil|Location2.Y=1272.655mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1707.732mil|Location2.X=1718.982mil|Location1.Y=1261.405mil|Location2.Y=1272.655mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.165mm &lt; 0.254mm) Between Pad R4-1(43.45mm,31.75mm) on L1 SIGNAL And Text "R4" (43.427mm,32.265mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1743.488mil|Location2.X=1754.738mil|Location1.Y=1261.405mil|Location2.Y=1272.655mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1743.488mil|Location2.X=1754.738mil|Location1.Y=1261.405mil|Location2.Y=1272.655mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.165mm &lt; 0.254mm) Between Pad R4-2(44.45mm,31.75mm) on L1 SIGNAL And Text "R4" (43.427mm,32.265mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1900.517mil|Location2.X=1911.767mil|Location1.Y=1251.509mil|Location2.Y=1262.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1900.517mil|Location2.X=1911.767mil|Location1.Y=1251.509mil|Location2.Y=1262.759mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.17mm &lt; 0.254mm) Between Pad R5-1(48.641mm,31.496mm) on L1 SIGNAL And Text "R5" (47.619mm,32.016mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.17mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1869.119mil|Location2.X=1880.369mil|Location1.Y=1251.509mil|Location2.Y=1262.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1869.119mil|Location2.X=1880.369mil|Location1.Y=1251.509mil|Location2.Y=1262.759mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.17mm &lt; 0.254mm) Between Pad R5-2(47.641mm,31.496mm) on L1 SIGNAL And Text "R5" (47.619mm,32.016mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.17mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1810.515mil|Location2.X=1821.765mil|Location1.Y=1251.139mil|Location2.Y=1262.389mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1810.515mil|Location2.X=1821.765mil|Location1.Y=1251.139mil|Location2.Y=1262.389mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.151mm &lt; 0.254mm) Between Pad R6-1(46.355mm,31.496mm) on L1 SIGNAL And Text "R6" (45.331mm,31.997mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.151mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1779.064mil|Location2.X=1790.314mil|Location1.Y=1251.139mil|Location2.Y=1262.389mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1779.064mil|Location2.X=1790.314mil|Location1.Y=1251.139mil|Location2.Y=1262.389mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.151mm &lt; 0.254mm) Between Pad R6-2(45.355mm,31.496mm) on L1 SIGNAL And Text "R6" (45.331mm,31.997mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.151mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1781.079mil|Location2.X=1792.329mil|Location1.Y=1352.47mil|Location2.Y=1363.72mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1781.079mil|Location2.X=1792.329mil|Location1.Y=1352.47mil|Location2.Y=1363.72mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.219mm &lt; 0.254mm) Between Pad R7-1(45.482mm,34.036mm) on L1 SIGNAL And Text "R7" (45.382mm,34.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.219mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.517mil|Location2.X=1826.767mil|Location1.Y=1352.47mil|Location2.Y=1363.72mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.517mil|Location2.X=1826.767mil|Location1.Y=1352.47mil|Location2.Y=1363.72mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.219mm &lt; 0.254mm) Between Pad R7-2(46.482mm,34.036mm) on L1 SIGNAL And Text "R7" (45.382mm,34.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.219mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID0VPM34E20IWTHWY525ZKO0EHYFWMETXKPJU4U5FVFOWV4C4YECFM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1249.304mil|Location2.X=1260.554mil|Location1.Y=754.773mil|Location2.Y=766.023mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1249.304mil|Location2.X=1260.554mil|Location1.Y=754.773mil|Location2.Y=766.023mil|Absolute=True">Silk To Silk Clearance Constraint: (0.22mm &lt; 0.254mm) Between Region (46 hole(s)) Top Overlay And Text "X1" (32.628mm,18.31mm) on Top Overlay Silk Text to Silk Clearance [0.22mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2058.371mil|Location2.X=2066.038mil|Location1.Y=1201.167mil|Location2.Y=1208.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2058.371mil|Location2.X=2066.038mil|Location1.Y=1201.167mil|Location2.Y=1208.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C10" (51.029mm,30.607mm) on Top Overlay And Track (52.38mm,30.135mm)(52.38mm,34.635mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

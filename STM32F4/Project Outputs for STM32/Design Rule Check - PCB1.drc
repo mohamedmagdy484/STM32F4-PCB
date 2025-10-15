@@ -1,0 +1,221 @@
+Protel Design System Design Rule Check
+PCB File : D:\Altium\Projects\STM32\STM32\PCB1.PcbDoc
+Date     : 10/15/2025
+Time     : 2:36:52 PM
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.2mm) (Max=1mm) (Preferred=0.3mm) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C10-1(51.816mm,28.194mm) on L1 SIGNAL And Pad C10-2(51.816mm,29.194mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C1-1(34.925mm,21.717mm) on L1 SIGNAL And Pad C1-2(33.925mm,21.717mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.066mm < 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Pad U1-20(45.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.066mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.066mm < 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Pad U1-21(46.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.066mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.107mm < 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Pad U1-22(46.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.107mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C14-1(42.68mm,34.798mm) on L1 SIGNAL And Pad C14-2(43.68mm,34.798mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C15-1(34.687mm,36.025mm) on L1 SIGNAL And Pad C15-2(35.687mm,36.025mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C16-1(39.116mm,32.766mm) on L1 SIGNAL And Pad C16-2(39.116mm,31.766mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C17-1(39.116mm,34.763mm) on L1 SIGNAL And Pad C17-2(39.116mm,35.763mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C18-1(32.258mm,34.782mm) on L1 SIGNAL And Pad C18-2(32.258mm,33.782mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.18mm < 0.254mm) Between Pad C18-2(32.258mm,33.782mm) on L1 SIGNAL And Pad U3-19(33.416mm,33.55mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.18mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.248mm < 0.254mm) Between Pad C18-2(32.258mm,33.782mm) on L1 SIGNAL And Pad U3-20(33.416mm,33.05mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.248mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C2-1(36.592mm,21.717mm) on L1 SIGNAL And Pad C2-2(37.592mm,21.717mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C4-1(39.243mm,26.94mm) on L1 SIGNAL And Pad C4-2(39.243mm,27.94mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C5-1(59.055mm,19.455mm) on L1 SIGNAL And Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.24mm < 0.254mm) Between Pad C5-1(59.055mm,19.455mm) on L1 SIGNAL And Pad C9-1(60.198mm,19.447mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.24mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.24mm < 0.254mm) Between Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL And Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.24mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.171mm < 0.254mm) Between Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL And Pad FB1-1(59.198mm,21.479mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.171mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C6-1(41.91mm,31.496mm) on L1 SIGNAL And Pad C6-2(40.91mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C7-1(38.354mm,24.876mm) on L1 SIGNAL And Pad C7-2(38.354mm,23.876mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.116mm < 0.254mm) Between Pad C7-2(38.354mm,23.876mm) on L1 SIGNAL And Pad R1-2(37.592mm,22.987mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.116mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C8-1(47.26mm,21.59mm) on L1 SIGNAL And Pad C8-2(48.26mm,21.59mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad C9-1(60.198mm,19.447mm) on L1 SIGNAL And Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.179mm < 0.254mm) Between Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL And Pad FB1-2(60.198mm,21.479mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.179mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad D1-A(50.054mm,22.86mm) on L1 SIGNAL And Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad D2-A(61.23mm,12.192mm) on L1 SIGNAL And Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad FB1-1(59.198mm,21.479mm) on L1 SIGNAL And Pad FB1-2(60.198mm,21.479mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.2mm < 0.254mm) Between Pad J2-1(63.246mm,23.196mm) on L1 SIGNAL And Pad J2-2(63.246mm,23.846mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.25mm < 0.254mm) Between Pad J2-1(63.246mm,23.196mm) on L1 SIGNAL And Pad J2-6(63.331mm,22.008mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.25mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.2mm < 0.254mm) Between Pad J2-2(63.246mm,23.846mm) on L1 SIGNAL And Pad J2-3(63.246mm,24.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.2mm < 0.254mm) Between Pad J2-3(63.246mm,24.496mm) on L1 SIGNAL And Pad J2-4(63.246mm,25.146mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.2mm < 0.254mm) Between Pad J2-4(63.246mm,25.146mm) on L1 SIGNAL And Pad J2-5(63.246mm,25.796mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.2mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.25mm < 0.254mm) Between Pad J2-5(63.246mm,25.796mm) on L1 SIGNAL And Pad J2-7(63.331mm,26.983mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.25mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-1(57.15mm,33.02mm) on L1 SIGNAL And Pad J3-2(57.15mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-1(57.15mm,33.02mm) on L1 SIGNAL And Pad J3-3(55.88mm,33.02mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.252mm < 0.254mm) Between Pad J3-1(57.15mm,33.02mm) on L1 SIGNAL And Pad J3-MH(58.42mm,32.385mm) on Multi-Layer [Top Solder] Mask Sliver [0.252mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-2(57.15mm,31.75mm) on L1 SIGNAL And Pad J3-4(55.88mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.252mm < 0.254mm) Between Pad J3-2(57.15mm,31.75mm) on L1 SIGNAL And Pad J3-MH(58.42mm,32.385mm) on Multi-Layer [Top Solder] Mask Sliver [0.252mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-3(55.88mm,33.02mm) on L1 SIGNAL And Pad J3-4(55.88mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-3(55.88mm,33.02mm) on L1 SIGNAL And Pad J3-5(54.61mm,33.02mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-4(55.88mm,31.75mm) on L1 SIGNAL And Pad J3-6(54.61mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.204mm < 0.254mm) Between Pad J3-5(54.61mm,33.02mm) on L1 SIGNAL And Pad J3-6(54.61mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.204mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.158mm < 0.254mm) Between Pad J3-5(54.61mm,33.02mm) on L1 SIGNAL And Pad J3-MH(53.34mm,33.401mm) on Multi-Layer [Top Solder] Mask Sliver [0.158mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.158mm < 0.254mm) Between Pad J3-6(54.61mm,31.75mm) on L1 SIGNAL And Pad J3-MH(53.34mm,31.369mm) on Multi-Layer [Top Solder] Mask Sliver [0.158mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R1-1(36.592mm,22.987mm) on L1 SIGNAL And Pad R1-2(37.592mm,22.987mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R2-1(52.832mm,22.614mm) on L1 SIGNAL And Pad R2-2(52.832mm,23.614mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R3-1(61.722mm,17.526mm) on L1 SIGNAL And Pad R3-2(61.722mm,18.526mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R4-1(43.45mm,31.75mm) on L1 SIGNAL And Pad R4-2(44.45mm,31.75mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.102mm < 0.254mm) Between Pad R4-2(44.45mm,31.75mm) on L1 SIGNAL And Pad R6-2(45.355mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.102mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R5-1(48.641mm,31.496mm) on L1 SIGNAL And Pad R5-2(47.641mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R6-1(46.355mm,31.496mm) on L1 SIGNAL And Pad R6-2(45.355mm,31.496mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.197mm < 0.254mm) Between Pad R7-1(45.482mm,34.036mm) on L1 SIGNAL And Pad R7-2(46.482mm,34.036mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.197mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-1(41.431mm,29.039mm) on L1 SIGNAL And Pad U1-2(41.431mm,28.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.077mm < 0.254mm) Between Pad U1-1(41.431mm,29.039mm) on L1 SIGNAL And Pad U1-48(42.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-10(41.431mm,24.539mm) on L1 SIGNAL And Pad U1-11(41.431mm,24.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-10(41.431mm,24.539mm) on L1 SIGNAL And Pad U1-9(41.431mm,25.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-11(41.431mm,24.039mm) on L1 SIGNAL And Pad U1-12(41.431mm,23.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.077mm < 0.254mm) Between Pad U1-12(41.431mm,23.539mm) on L1 SIGNAL And Pad U1-13(42.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-13(42.081mm,22.889mm) on L1 SIGNAL And Pad U1-14(42.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-14(42.581mm,22.889mm) on L1 SIGNAL And Pad U1-15(43.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-15(43.081mm,22.889mm) on L1 SIGNAL And Pad U1-16(43.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-16(43.581mm,22.889mm) on L1 SIGNAL And Pad U1-17(44.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-17(44.081mm,22.889mm) on L1 SIGNAL And Pad U1-18(44.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-18(44.581mm,22.889mm) on L1 SIGNAL And Pad U1-19(45.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-19(45.081mm,22.889mm) on L1 SIGNAL And Pad U1-20(45.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-2(41.431mm,28.539mm) on L1 SIGNAL And Pad U1-3(41.431mm,28.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-20(45.581mm,22.889mm) on L1 SIGNAL And Pad U1-21(46.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-21(46.081mm,22.889mm) on L1 SIGNAL And Pad U1-22(46.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-22(46.581mm,22.889mm) on L1 SIGNAL And Pad U1-23(47.081mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-23(47.081mm,22.889mm) on L1 SIGNAL And Pad U1-24(47.581mm,22.889mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.077mm < 0.254mm) Between Pad U1-24(47.581mm,22.889mm) on L1 SIGNAL And Pad U1-25(48.231mm,23.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-25(48.231mm,23.539mm) on L1 SIGNAL And Pad U1-26(48.231mm,24.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-26(48.231mm,24.039mm) on L1 SIGNAL And Pad U1-27(48.231mm,24.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-27(48.231mm,24.539mm) on L1 SIGNAL And Pad U1-28(48.231mm,25.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-28(48.231mm,25.039mm) on L1 SIGNAL And Pad U1-29(48.231mm,25.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-29(48.231mm,25.539mm) on L1 SIGNAL And Pad U1-30(48.231mm,26.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-3(41.431mm,28.039mm) on L1 SIGNAL And Pad U1-4(41.431mm,27.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-30(48.231mm,26.039mm) on L1 SIGNAL And Pad U1-31(48.231mm,26.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-31(48.231mm,26.539mm) on L1 SIGNAL And Pad U1-32(48.231mm,27.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-32(48.231mm,27.039mm) on L1 SIGNAL And Pad U1-33(48.231mm,27.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-33(48.231mm,27.539mm) on L1 SIGNAL And Pad U1-34(48.231mm,28.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-34(48.231mm,28.039mm) on L1 SIGNAL And Pad U1-35(48.231mm,28.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-35(48.231mm,28.539mm) on L1 SIGNAL And Pad U1-36(48.231mm,29.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.077mm < 0.254mm) Between Pad U1-36(48.231mm,29.039mm) on L1 SIGNAL And Pad U1-37(47.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.077mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-37(47.581mm,29.689mm) on L1 SIGNAL And Pad U1-38(47.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-38(47.081mm,29.689mm) on L1 SIGNAL And Pad U1-39(46.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-39(46.581mm,29.689mm) on L1 SIGNAL And Pad U1-40(46.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-4(41.431mm,27.539mm) on L1 SIGNAL And Pad U1-5(41.431mm,27.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-40(46.081mm,29.689mm) on L1 SIGNAL And Pad U1-41(45.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-41(45.581mm,29.689mm) on L1 SIGNAL And Pad U1-42(45.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-42(45.081mm,29.689mm) on L1 SIGNAL And Pad U1-43(44.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-43(44.581mm,29.689mm) on L1 SIGNAL And Pad U1-44(44.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-44(44.081mm,29.689mm) on L1 SIGNAL And Pad U1-45(43.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-45(43.581mm,29.689mm) on L1 SIGNAL And Pad U1-46(43.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-46(43.081mm,29.689mm) on L1 SIGNAL And Pad U1-47(42.581mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-47(42.581mm,29.689mm) on L1 SIGNAL And Pad U1-48(42.081mm,29.689mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-5(41.431mm,27.039mm) on L1 SIGNAL And Pad U1-6(41.431mm,26.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-6(41.431mm,26.539mm) on L1 SIGNAL And Pad U1-7(41.431mm,26.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-7(41.431mm,26.039mm) on L1 SIGNAL And Pad U1-8(41.431mm,25.539mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U1-8(41.431mm,25.539mm) on L1 SIGNAL And Pad U1-9(41.431mm,25.039mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-1(34.141mm,30.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-10(37.366mm,32.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-11(37.366mm,33.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-12(37.366mm,33.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-13(36.641mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-14(36.141mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-15(35.641mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-16(35.141mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-17(34.641mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-18(34.141mm,34.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-19(33.416mm,33.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-2(34.641mm,30.3mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-20(33.416mm,33.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-21(33.416mm,32.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-22(33.416mm,32.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-23(33.416mm,31.55mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-24(33.416mm,31.05mm) on L1 SIGNAL And Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-3(35.141mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-4(35.641mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-5(36.141mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-6(36.641mm,30.3mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-7(37.366mm,31.05mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-8(37.366mm,31.55mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.047mm < 0.254mm) Between Pad U3-25(35.391mm,32.3mm) on L1 SIGNAL And Pad U3-9(37.366mm,32.05mm) on L1 SIGNAL [Top Solder] Mask Sliver [0.047mm]
+Rule Violations :124
+
+Processing Rule : Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (0.207mm < 0.254mm) Between Pad C1-1(34.925mm,21.717mm) on L1 SIGNAL And Text "C1" (33.705mm,22.274mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.207mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.207mm < 0.254mm) Between Pad C1-2(33.925mm,21.717mm) on L1 SIGNAL And Text "C1" (33.705mm,22.274mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.207mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.185mm < 0.254mm) Between Pad C13-1(45.974mm,20.32mm) on L1 SIGNAL And Text "C13" (44.627mm,21.86mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.185mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.185mm < 0.254mm) Between Pad C13-2(45.974mm,21.82mm) on L1 SIGNAL And Text "C13" (44.627mm,21.86mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.185mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.058mm < 0.254mm) Between Pad C14-1(42.68mm,34.798mm) on L1 SIGNAL And Text "C14" (42.322mm,33.676mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.058mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.245mm < 0.254mm) Between Pad C15-1(34.687mm,36.025mm) on L1 SIGNAL And Text "C15" (33.69mm,36.62mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.245mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.254mm) Between Pad C16-1(39.116mm,32.766mm) on L1 SIGNAL And Text "C16" (38.891mm,31.697mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.254mm) Between Pad C16-2(39.116mm,31.766mm) on L1 SIGNAL And Text "C16" (38.891mm,31.697mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.184mm < 0.254mm) Between Pad C17-2(39.116mm,35.763mm) on L1 SIGNAL And Text "C17" (37.879mm,36.247mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.184mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.161mm < 0.254mm) Between Pad C5-1(59.055mm,19.455mm) on L1 SIGNAL And Text "C5" (58.544mm,19.145mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.161mm < 0.254mm) Between Pad C5-2(59.055mm,20.455mm) on L1 SIGNAL And Text "C5" (58.544mm,19.145mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.115mm < 0.254mm) Between Pad C6-1(41.91mm,31.496mm) on L1 SIGNAL And Text "C6" (40.44mm,31.799mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.115mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.254mm) Between Pad C6-2(40.91mm,31.496mm) on L1 SIGNAL And Text "C6" (40.44mm,31.799mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.223mm < 0.254mm) Between Pad C7-1(38.354mm,24.876mm) on L1 SIGNAL And Text "C3" (36.809mm,25.311mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.223mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.254mm) Between Pad C7-1(38.354mm,24.876mm) on L1 SIGNAL And Text "C4" (38.589mm,25.069mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.208mm < 0.254mm) Between Pad C8-1(47.26mm,21.59mm) on L1 SIGNAL And Text "C8" (47.231mm,20.37mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.208mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.208mm < 0.254mm) Between Pad C8-2(48.26mm,21.59mm) on L1 SIGNAL And Text "C8" (47.231mm,20.37mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.208mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.161mm < 0.254mm) Between Pad C9-1(60.198mm,19.447mm) on L1 SIGNAL And Text "C9" (60.709mm,20.762mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.161mm < 0.254mm) Between Pad C9-2(60.198mm,20.447mm) on L1 SIGNAL And Text "C9" (60.709mm,20.762mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.161mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.229mm < 0.254mm) Between Pad D1-A(50.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,22.213mm)(51.654mm,22.213mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.229mm < 0.254mm) Between Pad D1-A(50.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,23.507mm)(51.654mm,23.507mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.21mm < 0.254mm) Between Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,22.213mm)(51.654mm,22.213mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.21mm < 0.254mm) Between Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL And Track (50.401mm,23.507mm)(51.654mm,23.507mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.212mm < 0.254mm) Between Pad D1-K(51.054mm,22.86mm) on L1 SIGNAL And Track (51.654mm,22.213mm)(51.654mm,23.507mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.212mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.229mm < 0.254mm) Between Pad D2-A(61.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,11.545mm)(62.83mm,11.545mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.229mm < 0.254mm) Between Pad D2-A(61.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,12.839mm)(62.83mm,12.839mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.21mm < 0.254mm) Between Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,11.545mm)(62.83mm,11.545mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.21mm < 0.254mm) Between Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL And Track (61.577mm,12.839mm)(62.83mm,12.839mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.212mm < 0.254mm) Between Pad D2-K(62.23mm,12.192mm) on L1 SIGNAL And Track (62.83mm,11.545mm)(62.83mm,12.839mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.212mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.176mm < 0.254mm) Between Pad FB1-1(59.198mm,21.479mm) on L1 SIGNAL And Text "FB1" (58.621mm,22.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.176mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.176mm < 0.254mm) Between Pad FB1-2(60.198mm,21.479mm) on L1 SIGNAL And Text "FB1" (58.621mm,22.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.176mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.131mm < 0.254mm) Between Pad J1-(39.225mm,11.046mm) on L1 SIGNAL And Text "J1" (38.031mm,9.465mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.131mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.105mm < 0.254mm) Between Pad R1-1(36.592mm,22.987mm) on L1 SIGNAL And Text "R1" (36.519mm,23.442mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.105mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.105mm < 0.254mm) Between Pad R1-2(37.592mm,22.987mm) on L1 SIGNAL And Text "R1" (36.519mm,23.442mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.105mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.233mm < 0.254mm) Between Pad R2-1(52.832mm,22.614mm) on L1 SIGNAL And Text "R2" (53.416mm,23.352mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.233mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.236mm < 0.254mm) Between Pad R2-2(52.832mm,23.614mm) on L1 SIGNAL And Text "R2" (53.416mm,23.352mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.236mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.165mm < 0.254mm) Between Pad R4-1(43.45mm,31.75mm) on L1 SIGNAL And Text "R4" (43.427mm,32.265mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.165mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.165mm < 0.254mm) Between Pad R4-2(44.45mm,31.75mm) on L1 SIGNAL And Text "R4" (43.427mm,32.265mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.165mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.17mm < 0.254mm) Between Pad R5-1(48.641mm,31.496mm) on L1 SIGNAL And Text "R5" (47.619mm,32.016mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.17mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.17mm < 0.254mm) Between Pad R5-2(47.641mm,31.496mm) on L1 SIGNAL And Text "R5" (47.619mm,32.016mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.17mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.151mm < 0.254mm) Between Pad R6-1(46.355mm,31.496mm) on L1 SIGNAL And Text "R6" (45.331mm,31.997mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.151mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.151mm < 0.254mm) Between Pad R6-2(45.355mm,31.496mm) on L1 SIGNAL And Text "R6" (45.331mm,31.997mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.151mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.219mm < 0.254mm) Between Pad R7-1(45.482mm,34.036mm) on L1 SIGNAL And Text "R7" (45.382mm,34.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.219mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (0.219mm < 0.254mm) Between Pad R7-2(46.482mm,34.036mm) on L1 SIGNAL And Text "R7" (45.382mm,34.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.219mm]
+Rule Violations :44
+
+Processing Rule : Silk to Silk (Clearance=0.254mm) (All),(All)
+   Violation between Silk To Silk Clearance Constraint: (0.22mm < 0.254mm) Between Region (46 hole(s)) Top Overlay And Text "X1" (32.628mm,18.31mm) on Top Overlay Silk Text to Silk Clearance [0.22mm]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 0.254mm) Between Text "C10" (51.029mm,30.607mm) on Top Overlay And Track (52.38mm,30.135mm)(52.38mm,34.635mm) on Top Overlay Silk Text to Silk Clearance [0mm]
+Rule Violations :2
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+
+Violations Detected : 170
+Waived Violations : 0
+Time Elapsed        : 00:00:00
